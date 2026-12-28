@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extensions>
+  <details>
+    <title lang="EN">Signal Path</title>
+  </details>
+  <plugins>
+    <plugin name="SignalPath" version="0.1.0" target="unix|mac" minTarget="8.0" maxTarget="*">
+      <title lang="EN">Signal Path</title>
+      <title lang="SR">Put signala</title>
+      <desc lang="EN">Shows in Material Skin what happens to the sound from the file to the DAC, step by step, with one verdict on the quality</desc>
+      <desc lang="SR">Prikazuje u Material Skin-u šta se dešava sa zvukom od fajla do DAC-a, korak po korak, sa jednom ocenom kvaliteta</desc>
+      <creator>nas963</creator>
+      <category>tools</category>
+      <link>https://github.com/nas963/lyrion-signal-path</link>
+      <url>https://github.com/nas963/lyrion-signal-path/releases/download/v0.1.0/SignalPath-0.1.0.zip</url>
+      <sha>3af0e0f49f936968182fa15261be9a9a18256d72</sha>
+    </plugin>
+  </plugins>
+</extensions>
