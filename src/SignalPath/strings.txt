@@ -1,0 +1,171 @@
+PLUGIN_SIGNALPATH
+	EN	Signal Path
+	SR	Put signala
+
+PLUGIN_SIGNALPATH_DESC
+	EN	Shows in Material Skin what happens to the sound from the file to the DAC, step by step, with one verdict on the quality
+	SR	Prikazuje u Material Skin-u šta se dešava sa zvukom od fajla do DAC-a, korak po korak, sa jednom ocenom kvaliteta
+
+PLUGIN_SIGNALPATH_TITLE
+	EN	Signal path
+	SR	Put signala
+
+PLUGIN_SIGNALPATH_CLOSE
+	EN	Close
+	SR	Zatvori
+
+PLUGIN_SIGNALPATH_Q_LOSSLESS
+	EN	Lossless
+	SR	Bez gubitaka
+
+PLUGIN_SIGNALPATH_Q_PROCESSED
+	EN	Processed
+	SR	Obrađeno
+
+PLUGIN_SIGNALPATH_Q_LOSSY
+	EN	Lossy
+	SR	Sa gubitkom
+
+PLUGIN_SIGNALPATH_Q_UNKNOWN
+	EN	Unknown
+	SR	Nepoznato
+
+PLUGIN_SIGNALPATH_UPTO
+	EN	Lossless up to %s
+	SR	Bez gubitaka do uređaja %s
+
+PLUGIN_SIGNALPATH_FILE
+	EN	File
+	SR	Fajl
+
+PLUGIN_SIGNALPATH_STREAM
+	EN	Stream
+	SR	Strim
+
+PLUGIN_SIGNALPATH_BRIDGE_CAST
+	EN	Cast bridge
+	SR	Cast most
+
+PLUGIN_SIGNALPATH_BRIDGE_UPNP
+	EN	UPnP bridge
+	SR	UPnP most
+
+PLUGIN_SIGNALPATH_BRIDGE_AIRPLAY
+	EN	AirPlay bridge
+	SR	AirPlay most
+
+PLUGIN_SIGNALPATH_UNKNOWN_FORMAT
+	EN	format not known
+	SR	format nije poznat
+
+PLUGIN_SIGNALPATH_RG_OFF
+	EN	ReplayGain off
+	SR	ReplayGain isključen
+
+PLUGIN_SIGNALPATH_RG_NONE
+	EN	ReplayGain on, no gain for this track
+	SR	ReplayGain uključen, nema vrednosti za ovu pesmu
+
+PLUGIN_SIGNALPATH_RG_GAIN
+	EN	ReplayGain %s dB
+	SR	ReplayGain %s dB
+
+PLUGIN_SIGNALPATH_VOL_DIGITAL
+	EN	volume %s%% (digital)
+	SR	jačina %s%% (digitalna)
+
+PLUGIN_SIGNALPATH_VOL_DEVICE
+	EN	volume %s%% (on the device)
+	SR	jačina %s%% (na uređaju)
+
+PLUGIN_SIGNALPATH_VOL_FIXED
+	EN	fixed volume
+	SR	fiksna jačina
+
+PLUGIN_SIGNALPATH_PASSED
+	EN	passed on unchanged
+	SR	prosleđeno bez izmena
+
+PLUGIN_SIGNALPATH_MEASURED
+	EN	%s (measured)
+	SR	%s (izmereno)
+
+PLUGIN_SIGNALPATH_OP_DSD_PCM
+	EN	DSD to PCM
+	SR	DSD u PCM
+
+PLUGIN_SIGNALPATH_OP_ROOMEQ
+	EN	Room EQ
+	SR	Room EQ
+
+PLUGIN_SIGNALPATH_OP_FIR
+	EN	FIR filter
+	SR	FIR filter
+
+PLUGIN_SIGNALPATH_OP_PEQ
+	EN	Parametric EQ
+	SR	Parametarski EQ
+
+PLUGIN_SIGNALPATH_OP_LOUDNESS
+	EN	Loudness
+	SR	Loudness
+
+PLUGIN_SIGNALPATH_OP_PREAMP
+	EN	Preamp
+	SR	Predpojačanje
+
+PLUGIN_SIGNALPATH_OP_BALANCE
+	EN	Balance
+	SR	Balans
+
+PLUGIN_SIGNALPATH_OP_WIDTH
+	EN	Stereo width
+	SR	Širina sterea
+
+PLUGIN_SIGNALPATH_OP_DELAY
+	EN	Delay
+	SR	Kašnjenje
+
+PLUGIN_SIGNALPATH_OP_CROSSFEED
+	EN	Crossfeed
+	SR	Crossfeed
+
+PLUGIN_SIGNALPATH_OP_REPLAYGAIN
+	EN	ReplayGain
+	SR	ReplayGain
+
+PLUGIN_SIGNALPATH_WARN_RG_DOUBLE
+	EN	ReplayGain is applied twice, by Lyrion and by SqueezeDSP.
+	SR	ReplayGain se primenjuje dva puta, u Lyrion-u i u SqueezeDSP-u.
+
+PLUGIN_SIGNALPATH_WARN_DSP_SKIPPED
+	EN	SqueezeDSP is on for this player, but this track goes past it.
+	SR	SqueezeDSP je uključen za ovaj plejer, ali ga ova pesma zaobilazi.
+
+PLUGIN_SIGNALPATH_WARN_LOSSY_STEP
+	EN	A lossless source is sent on as a lossy format: %s becomes %s.
+	SR	Izvor bez gubitaka šalje se dalje u formatu sa gubitkom: %s postaje %s.
+
+PLUGIN_SIGNALPATH_WARN_RATE_DOWN
+	EN	The sample rate goes down: %s becomes %s.
+	SR	Frekvencija se smanjuje: %s postaje %s.
+
+PLUGIN_SIGNALPATH_WARN_BITS_DOWN
+	EN	The bit depth goes down: %s becomes %s.
+	SR	Broj bita se smanjuje: %s postaje %s.
+
+PLUGIN_SIGNALPATH_WARN_RESAMPLED
+	EN	The sample rate is changed: %s becomes %s.
+	SR	Frekvencija se menja: %s postaje %s.
+
+PLUGIN_SIGNALPATH_NOTE_DSP_BYPASS
+	EN	The DSP is off: the stream only passes through SqueezeDSP.
+	SR	DSP je isključen: strim samo prolazi kroz SqueezeDSP.
+
+PLUGIN_SIGNALPATH_NOTE_DSP_SKIPPED
+	EN	DSD goes past SqueezeDSP, so its corrections do not apply.
+	SR	DSD zaobilazi SqueezeDSP, pa njegove korekcije ne važe.
+
+PLUGIN_SIGNALPATH_NOTE_SYNCED
+	EN	Synchronized with other players.
+	SR	Sinhronizovan sa drugim plejerima.
