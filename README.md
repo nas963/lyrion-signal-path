@@ -2,6 +2,8 @@
 
 Shows in [Material Skin](https://github.com/CDrummond/lms-material) what happens to the sound on its way from the file to the DAC, step by step, with one verdict on the quality. Inspired by the signal path in Roon.
 
+**Discussion and support:** [Lyrion forum thread](https://forums.lyrion.org/forum/user-forums/3rd-party-software/1848363-announce-signal-path-from-the-file-to-the-dac-step-by-step-in-material-skin) · Bug reports: [GitHub issues](https://github.com/nas963/lyrion-signal-path/issues)
+
 A coloured mark at the end of the format line on the large Now Playing page opens the path:
 
 ![The mark at the end of the format line](docs/mark.png)
