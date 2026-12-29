@@ -135,8 +135,8 @@ PLUGIN_SIGNALPATH_OP_REPLAYGAIN
 	SR	ReplayGain
 
 PLUGIN_SIGNALPATH_WARN_RG_DOUBLE
-	EN	ReplayGain is applied twice, by Lyrion and by SqueezeDSP.
-	SR	ReplayGain se primenjuje dva puta, u Lyrion-u i u SqueezeDSP-u.
+	EN	ReplayGain is applied twice, by SqueezeDSP and by the player.
+	SR	ReplayGain se primenjuje dva puta, u SqueezeDSP-u i u plejeru.
 
 PLUGIN_SIGNALPATH_WARN_DSP_SKIPPED
 	EN	SqueezeDSP is on for this player, but this track goes past it.

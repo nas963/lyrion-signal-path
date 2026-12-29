@@ -36,9 +36,9 @@ my %aya = (playing => 1, elapsed => 60, route => 'squeezedsp',
 my $r = Plugins::SignalPath::Text::render(Plugins::SignalPath::Path::build(\%aya), $tr->('EN'));
 is_deeply [ map { "$_->{title}: $_->{text}" } @{ $r->{steps} } ], [
 	'File: FLAC 24 bit / 192 kHz',
-	'Lyrion: ReplayGain off, volume 82% (digital)',
+	'Lyrion: passed on unchanged',
 	'SqueezeDSP: Room EQ -> FLAC 24 bit / 96 kHz',
-	'Living room: SqueezeLite',
+	'Living room: SqueezeLite, ReplayGain off, volume 82% (digital)',
 	'DAC: 32 bit / 96 kHz (measured)',
 ], 'the example of the design';
 is_deeply $r->{steps}[2]{warnings}, ['The sample rate goes down: 192 kHz becomes 96 kHz.'];
@@ -48,8 +48,11 @@ my $render = sub { my ($lang, %o) = @_; return Plugins::SignalPath::Text::render
 is $render->('SR', route => 'native', out => undef, dsp => undef, stream => { format => 'flc', transcoded => 0 },
 	player => { name => 'Soba', volume => 100, digital_volume => 1 })->{label}, 'Bez gubitaka do uređaja Soba', 'up to the device';
 is $render->('EN', bridge => { type => 'cast', name => 'Speaker', mode => 'thru' }, out => undef)->{steps}[3]{title}, 'Cast bridge';
-like $render->('EN', bridge => { type => 'cast', name => 'Speaker', mode => 'thru' }, out => undef)->{steps}[1]{text}, qr/volume 82% \(on the device\)/;
-is $render->('EN', lms => { rg_mode => 1, rg_gain => -6.28 })->{steps}[1]{text}, 'ReplayGain -6.3 dB, volume 82% (digital)';
+like $render->('EN', bridge => { type => 'cast', name => 'Speaker', mode => 'thru' }, out => undef)->{steps}[4]{text}, qr/^volume 82% \(on the device\)\z/;
+is $render->('EN', bridge => { type => 'cast', name => 'Speaker', mode => 'thru' }, out => undef, lms => { rg_mode => 1, rg_gain => -6.28 })->{steps}[3]{text}, 'ReplayGain -6.3 dB -> FLAC 24 bit / 96 kHz', 'the bridge applies it';
+is $render->('EN', lms => { rg_mode => 1, rg_gain => -6.28 })->{steps}[3]{text}, 'SqueezeLite, ReplayGain -6.3 dB, volume 82% (digital)';
+is $render->('EN', route => 'flac', out => undef)->{steps}[1]{text}, 'FLAC 24 bit / 96 kHz', 'what Lyrion makes';
+is $render->('EN', route => undef, stream => {}, out => undef)->{steps}[1]{text}, '', 'not known: nothing is claimed';
 unlike join('', map { $_->{text} } @{ $render->('EN', player => { name => 'X' }, file => { format => 'mp3' }, out => undef)->{steps} }), qr/0 kHz|\(\)|undef/, 'nothing empty';
 is_deeply Plugins::SignalPath::Text::render({ quality => 'unknown', steps => [], settled => 1 }, $tr->('EN')), { quality => 'unknown', label => 'Unknown', settled => 1, steps => [] };
 

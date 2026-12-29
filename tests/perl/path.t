@@ -89,6 +89,14 @@ is $keys->(), 'file lms player';
 is $keys->(%DSP, dsp => {%ROOM}, out => { bits => 32, rate => 44100 }), 'file lms dsp player dac';
 is $keys->(bridge => { type => 'cast', name => 'S', mode => 'thru' }), 'file lms bridge player';
 
+# the player (or the bridge, which is the player for Lyrion) applies ReplayGain and the digital volume, after the DSP
+my $who = sub { join ' ', map { "$_->{key}=$_->{quality}" } @{ $build->(facts(@_))->{steps} } };
+is $who->(lms => { rg_mode => 1, rg_gain => -6 }), 'file=lossless lms=lossless player=processed', 'ReplayGain is at the player';
+is $who->(player => { volume => 50 }), 'file=lossless lms=lossless player=processed', 'the volume is at the player';
+is $who->(%DSP, dsp => { on => 1, rules => 1 }, lms => { rg_mode => 1, rg_gain => -6 }), 'file=lossless lms=lossless dsp=lossless player=processed', 'after SqueezeDSP';
+is $who->(%DSP, dsp => { on => 1, rules => 1, rg => 1 }), 'file=lossless lms=lossless dsp=processed player=lossless', 'the ReplayGain of SqueezeDSP stays there';
+is $who->(lms => { rg_mode => 1, rg_gain => -6 }, bridge => { type => 'cast', name => 'S', mode => 'thru' }), 'file=lossless lms=lossless bridge=processed player=lossless', 'at the bridge';
+
 is $build->(facts())->{upto}, 'Room', 'without a DAC step: up to the player';
 is $build->(facts(bridge => { type => 'cast', name => 'Speaker', mode => 'thru' }))->{upto}, 'Speaker', '... or the device of the bridge';
 is $build->(facts(out => { bits => 32, rate => 44100 }))->{upto}, undef, 'measured to the DAC';

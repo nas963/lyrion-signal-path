@@ -14,10 +14,10 @@ An example with a high-resolution file:
 
 ```
 File         FLAC 24 bit / 192 kHz
-Lyrion       ReplayGain off, volume 82% (digital)
+Lyrion       passed on unchanged
 SqueezeDSP   Room EQ -> FLAC 24 bit / 96 kHz
              ! The sample rate goes down: 192 kHz becomes 96 kHz.
-Living room  SqueezeLite
+Living room  SqueezeLite, ReplayGain off, volume 82% (digital)
 DAC          32 bit / 96 kHz (measured)
 ```
 
@@ -44,9 +44,10 @@ It needs Material Skin. Material 6.5.1 and newer loads the script from the plugi
 
 ## What it looks at
 
-- **Lyrion:** the file or stream, the convert rule in use, ReplayGain and the volume.
+- **Lyrion:** the file or stream, and the convert rule in use.
 - **SqueezeDSP:** whether the track goes through it, and which of its parts are on ([Room EQ](https://github.com/nas963/lyrion-roomeq-plugin) included).
 - **Bridges:** CastBridge, UPnPBridge and RaopBridge, from their settings files. RaopBridge has not been tried on a real device.
+- **The player:** Lyrion's ReplayGain and the digital volume, which the player applies after SqueezeDSP. For a bridge, ReplayGain is shown at the bridge.
 - **The DAC:** for a Squeezelite on the same Linux machine that opens its card directly (`-o hw:...`), the format and rate ALSA really has open. For other players the path ends at the player.
 
 ## Limits

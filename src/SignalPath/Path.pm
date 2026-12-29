@@ -154,13 +154,7 @@ sub build {
 	push @steps, my $s = _step('file', %$file);
 	_worse($s, _format($file->{format}));
 
-	push @steps, $s = _step('lms', rg_mode => $lms->{rg_mode} // 0, rg_gain => $lms->{rg_gain} // 0,
-		volume => $p->{volume}, volume_by => $bridged ? 'device' : $p->{digital_volume} ? 'digital' : 'fixed');
-	if ($lms->{rg_mode} && $lms->{rg_gain}) {
-		push @{ $s->{ops} }, 'replaygain';
-		_worse($s, 'processed');
-	}
-	_worse($s, 'processed') if !$bridged && $p->{digital_volume} && defined $p->{volume} && abs($p->{volume}) < 100;
+	push @steps, $s = _step('lms');
 	if (!$through) {
 		if (!defined $st->{transcoded} || !defined $f->{route}) { _worse($s, 'unknown') }
 		elsif ($st->{transcoded}) {
@@ -187,15 +181,23 @@ sub build {
 		else { push @{ $s->{notes} }, 'dsp_bypass' }
 	}
 
+	# Lyrion only sends the ReplayGain and the volume; the player applies them to the decoded sound, after SqueezeDSP.
+	# A bridge is the player for Lyrion.
+	my %rg = (rg_mode => $lms->{rg_mode} // 0, rg_gain => $lms->{rg_gain} // 0);
+	my $gain = $rg{rg_mode} && $rg{rg_gain};
+
 	if ($bridged) {
-		push @steps, $s = _step('bridge', type => $b->{type});
+		push @steps, $s = _step('bridge', type => $b->{type}, %rg);
+		_worse($s, 'processed') if $gain;
 		my $to = _bridged($b, $cur);
 		_pass($s, $cur, $to);
 		$s->{data}{out} = $cur = $to;
 	}
 
 	push @steps, $s = _step('player', name => $bridged ? $b->{name} // $p->{name} : $p->{name},
-		model => $bridged ? undef : $p->{model_name});
+		model => $bridged ? undef : $p->{model_name}, $bridged ? () : %rg,
+		volume => $p->{volume}, volume_by => $bridged ? 'device' : $p->{digital_volume} ? 'digital' : 'fixed');
+	_worse($s, 'processed') if !$bridged && ($gain || $p->{digital_volume} && defined $p->{volume} && abs($p->{volume}) < 100);
 	push @{ $s->{notes} }, 'synced' if $p->{synced};
 
 	push @steps, _dac($f, $cur) if $f->{out} && !$bridged;

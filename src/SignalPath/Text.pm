@@ -34,24 +34,34 @@ sub render {
 		return @args ? sprintf($s, @args) : $s;
 	};
 	my $out = sub { my $o = shift || {}; return fmt(@$o{qw(format bits rate)}) };
+	my $rg = sub {
+		my $d = shift;
+		return !$d->{rg_mode} ? $t->('RG_OFF') : $d->{rg_gain} ? $t->('RG_GAIN', sprintf '%.1f', $d->{rg_gain}) : $t->('RG_NONE');
+	};
 	my %text = (
 		file => sub {
 			my $s = $out->($_[0]{data});
 			return length $s ? $s : $t->('UNKNOWN_FORMAT');
 		},
 		lms => sub {
-			my $d = $_[0]{data};
-			my @p = !$d->{rg_mode} ? $t->('RG_OFF') : $d->{rg_gain} ? $t->('RG_GAIN', sprintf '%.1f', $d->{rg_gain}) : $t->('RG_NONE');
-			if ($d->{volume_by} eq 'fixed') { push @p, $t->('VOL_FIXED') }
-			elsif (defined $d->{volume}) { push @p, $t->("VOL_\U$d->{volume_by}", int(abs($d->{volume}) + 0.5)) }
-			my @ops = map { $t->("OP_\U$_") } grep { $_ ne 'replaygain' } @{ $_[0]{ops} };
-			return join ' -> ', join(', ', @p, @ops), ($d->{out} ? $out->($d->{out}) : ());
+			my $s = $_[0];
+			return $s->{quality} eq 'unknown' ? '' : $t->('PASSED') unless $s->{data}{out};
+			return join ' -> ', grep { length } join(', ', map { $t->("OP_\U$_") } @{ $s->{ops} }), $out->($s->{data}{out});
 		},
 		dsp => sub {
 			return join ' -> ', grep { length } join(', ', map { $t->("OP_\U$_") } @{ $_[0]{ops} }), $out->($_[0]{data}{out});
 		},
-		bridge => sub { my $s = $out->($_[0]{data}{out}); return length $s ? $s : $t->('PASSED') },
-		player => sub { return $_[0]{data}{model} // '' },
+		bridge => sub {
+			my $d = $_[0]{data};
+			my $s = $out->($d->{out});
+			return join ' -> ', ($d->{rg_mode} ? $rg->($d) : ()), length $s ? $s : $t->('PASSED');
+		},
+		player => sub {
+			my $d = $_[0]{data};
+			my $volume = $d->{volume_by} eq 'fixed' ? $t->('VOL_FIXED')
+				: defined $d->{volume} ? $t->("VOL_\U$d->{volume_by}", int(abs($d->{volume}) + 0.5)) : undef;
+			return join ', ', grep { defined && length } $d->{model}, (defined $d->{rg_mode} ? $rg->($d) : ()), $volume;
+		},
 		dac    => sub {
 			my $o = $_[0]{data}{out};
 			return $t->('MEASURED', $o->{dsd} ? fmt('dsf', undef, $o->{dsd}) : fmt(undef, @$o{qw(bits rate)}));
