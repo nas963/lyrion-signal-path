@@ -98,3 +98,27 @@ test('while the dialog is open, Material\'s "esc" (also its back button) closes 
     assert.deepStrictEqual(got[1], ['esc', undefined]);
     assert.ok(!Object.prototype.hasOwnProperty.call(bus, '$emit'), 'nothing is left behind');
 });
+
+test('a line of its own for the mark only where Material draws no format line', () => {
+    const box = (...kids) => {
+        const b = new El('div');
+        b.children = kids;
+        b.querySelector = sel => b.children.find(c => c.className.split(' ').includes(sel.slice(1))) || null;
+        b.insertBefore = (el, before) => { b.children.splice(before ? b.children.indexOf(before) : b.children.length, 0, el); el.remove = () => { b.children = b.children.filter(c => c !== el); }; };
+        Object.defineProperty(b, 'firstChild', { get: () => b.children[0] || null });
+        return b;
+    };
+    const tech = new El('div'), time = new El('div');
+    tech.className = 'flex np-tech ellipsis';
+    const b = box(time);
+    const line = sp.ownLine(b, true, doc);
+    assert.deepStrictEqual(b.children, [line, time], 'first, where the format line would be');
+    assert.ok(!/np-tech/.test(line.className), 'other plugins write into .np-tech');
+    assert.strictEqual(sp.ownLine(b, true, doc), line, 'made once');
+    assert.strictEqual(sp.ownLine(b, false, doc), null);
+    assert.deepStrictEqual(b.children, [time], 'gone without a path');
+    sp.ownLine(b, true, doc);
+    b.children.splice(1, 0, tech);
+    assert.strictEqual(sp.ownLine(b, true, doc), null);
+    assert.deepStrictEqual(b.children, [tech, time], 'gone when Material draws its line');
+});

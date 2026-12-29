@@ -90,6 +90,24 @@
         };
     }
 
+    // Material draws no format line (.np-tech) for a single track when its technical info is off; the mark gets a line
+    // of its own in that place. Not of the class np-tech, as Waveform would add its DR to it.
+    function ownLine(box, wanted, doc) {
+        var line = box.querySelector(".sp-line");
+        if (!wanted || box.querySelector(".np-tech")) {
+            if (line) {
+                line.remove();
+            }
+            return null;
+        }
+        if (!line) {
+            line = doc.createElement("div");
+            line.className = "flex xs12 sp-line";
+            box.insertBefore(line, box.firstChild);
+        }
+        return line;
+    }
+
     // the card of the dialog, without the button
     function dialogNodes(path, doc) {
         function node(tag, cls, text) {
@@ -122,7 +140,7 @@
     }
 
     if ("undefined" != typeof module && module.exports) {
-        module.exports = { requestKey: requestKey, accept: accept, markFor: markFor, nextIn: nextIn, isOver: isOver, guardEsc: guardEsc, keyFilter: keyFilter, dialogNodes: dialogNodes };
+        module.exports = { requestKey: requestKey, accept: accept, markFor: markFor, nextIn: nextIn, isOver: isOver, guardEsc: guardEsc, keyFilter: keyFilter, ownLine: ownLine, dialogNodes: dialogNodes };
         return;
     }
 
@@ -195,10 +213,14 @@
 
     function draw() {
         var mark = markFor(path);
-        var lines = document.querySelectorAll(".np-tech");
+        var boxes = document.querySelectorAll(".np-controls, .np-controls-wide");
+        for (var b = 0; b < boxes.length; ++b) {
+            ownLine(boxes[b], !!mark, document);
+        }
+        var lines = document.querySelectorAll(".np-tech, .sp-line");
         for (var i = 0; i < lines.length; ++i) {
             var line = lines[i], el = line.querySelector(".sp-mark");
-            if (!mark || !line.textContent.replace(/[\u25cf!\s]/g, "").length) {
+            if (!mark) {
                 if (el) {
                     el.remove();
                 }
@@ -357,6 +379,8 @@
     function addStyle() {
         var css = document.createElement("style");
         css.textContent =
+            ".sp-line { font-size: 85%; text-align: center; }" +
+            "body.wf-np .sp-line { transform: translateY(calc(-1 * var(--wf-lift, 20px))); }" +    // as Waveform does with .np-tech
             ".sp-mark { cursor: pointer; padding: 0 6px; white-space: nowrap; font-weight: bold; font-size: 1.4em; line-height: 1; vertical-align: -.08em; display: inline-block; position: sticky; right: 0; }" +
             ".sp-mark.sp-q-lossless, .sp-verdict.sp-q-lossless { color: #b388ff; }" +
             ".sp-mark.sp-q-processed, .sp-verdict.sp-q-processed { color: #64b5f6; }" +
